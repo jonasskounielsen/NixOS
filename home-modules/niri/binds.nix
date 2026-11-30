@@ -18,7 +18,7 @@ binds {
     Mod+N                                repeat=false { spawn "fuzzel"; }
     Mod+S                                repeat=false { spawn "swaylock"; }
 
-    Mod+C                                repeat=false { screenshot; }
+    Mod+C                                repeat=false { spawn-sh "noctalia msg screenshot-annotate"; }
 
     Mod+Q                                repeat=false { spawn-sh "poweroff"; }
     Mod+Shift+Q                          repeat=false { spawn-sh "reboot"; }
