@@ -29,6 +29,7 @@
       xdg-desktop-portal-termfilechooser
       #bambu-studio
       tigervnc
+      easyeffects
     ];
 
     sessionVariables = {
