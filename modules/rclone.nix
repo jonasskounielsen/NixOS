@@ -31,11 +31,19 @@ in
     "Onedrive-skole"
     "/Fag"
     "${homeDir}/Onedrive-skole"
-    [ "--vfs-cache-mode=writes" ];
+    [
+      "--vfs-cache-mode=full"
+      "--vfs-write-back=30s"
+      "--timeout 30s"
+    ];
 
   systemd.services."rclone-onedrive-personlig" = rclone-service
     "Onedrive-personlig"
     "/"
     "${homeDir}/Onedrive-personlig"
-    [ "--vfs-cache-mode=writes" ];
+    [
+      "--vfs-cache-mode=full"
+      "--vfs-write-back=30s"
+      "--timeout 30s"
+    ];
 }
