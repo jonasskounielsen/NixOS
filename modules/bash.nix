@@ -13,7 +13,7 @@
       PORT=$(curl -sS silde.dk/api/port)
       kitten ssh -p $PORT silde@ssh.silde.dk
     '';
-    "ns" = "niri-session";
+    "ns" = "niri --session";
     "mc" = "${pkgs.mcstatus}/bin/mcstatus mc.silde.dk";
     "notebook" = "nix develop system#jupyter";
   };
