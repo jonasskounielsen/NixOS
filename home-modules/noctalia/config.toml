@@ -367,12 +367,13 @@ ui_scale = 1.0
 
     [shell.screenshot]
     copy_to_clipboard = true
-    directory = ""
+    directory = "~/Downloads"
     filename_pattern = ""
     freeze_screen = true
     pipe_command = ""
     pipe_to_command = false
     save_to_file = true
+    append_mode_suffix = false
 
     [shell.session.power]
 
