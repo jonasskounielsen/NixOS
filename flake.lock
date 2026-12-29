@@ -141,6 +141,21 @@
         "type": "github"
       }
     },
+    "nixpkgs-08188e72": {
+      "locked": {
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
+        "type": "github"
+      },
+      "original": {
+        "id": "nixpkgs",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
+        "type": "indirect"
+      }
+    },
     "nixpkgs-20075955": {
       "locked": {
         "lastModified": 1755615617,
@@ -262,6 +277,7 @@
         "nix-index-database": "nix-index-database",
         "nix-vscode-extensions": "nix-vscode-extensions",
         "nixpkgs": "nixpkgs_3",
+        "nixpkgs-08188e72": "nixpkgs-08188e72",
         "nixpkgs-20075955": "nixpkgs-20075955",
         "noctalia": "noctalia",
         "nvf": "nvf",

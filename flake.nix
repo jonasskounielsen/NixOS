@@ -4,6 +4,7 @@
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-unstable";
     nixpkgs-20075955.url = "nixpkgs/20075955deac2583bb12f07151c2df830ef346b4";
+    nixpkgs-08188e72.url = "nixpkgs/08188e72276848880a783b2a36619fe3766f3173";
 
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
@@ -27,6 +28,7 @@
     inputs@{
       nixpkgs,
       nixpkgs-20075955,
+      nixpkgs-08188e72,
       home-manager,
       sops-nix,
       nvf,
@@ -37,7 +39,8 @@
       inherit (nixpkgs) lib;
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
-      pkgs-20075955 = import nixpkgs-20075955 { inherit system; };
+      pkgs-20075955 = import nixpkgs-20075955 { inherit system; config.allowUnfree = true; };
+      pkgs-08188e72 = import nixpkgs-08188e72 { inherit system; config.allowUnfree = true; };
       sharedModules = [
         ./configuration.nix
         nvf.nixosModules.default
@@ -48,7 +51,10 @@
             useGlobalPkgs = true;
             useUserPackages = true;
             users.jonas = ./home.nix;
-            extraSpecialArgs = inputs;
+            extraSpecialArgs = inputs // {
+              inherit pkgs-20075955;
+              inherit pkgs-08188e72;
+            };
           };
         }
         sops-nix.nixosModules.sops
@@ -63,6 +69,7 @@
           ];
           specialArgs = inputs // {
             inherit pkgs-20075955;
+            inherit pkgs-08188e72;
             host = "desktop";
           };
         };
@@ -73,6 +80,7 @@
           ];
           specialArgs = inputs // {
             inherit pkgs-20075955;
+            inherit pkgs-08188e72;
             host = "laptop";
           };
         };

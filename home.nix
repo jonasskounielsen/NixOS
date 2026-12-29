@@ -27,7 +27,7 @@
       kdePackages.polkit-kde-agent-1
       xwayland-satellite
       xdg-desktop-portal-termfilechooser
-      #bambu-studio
+      bambu-studio
       tigervnc
       easyeffects
     ];
